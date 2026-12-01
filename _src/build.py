@@ -166,17 +166,15 @@ def page(*, filename, title, description, current, body,
 
 def panel(slug, i, eager=False, heading="h3"):
     c = CASES[slug]
-    kind = "Estudo completo" if c.get("sections") else "Resumo dos resultados"
     return f"""<li class="panel" data-cursor>
   <div class="panel-top">
     <div>
       <{heading} class="display"><a href="{slug}.html">{c["title"]}</a></{heading}>
-      <span class="tag label">({n2(i + 1)}) {kind}</span>
+      <p class="result"><strong>{c["key"][0]}</strong> <span>{c["key"][1]}</span></p>
     </div>
     <dl class="spec mono">
       <dt>Empresa</dt><dd>{c["company"]}</dd>
       <dt>Ano</dt><dd>{c["year"]}</dd>
-      <dt>Resultado</dt><dd>{c["key"][0]}</dd>
     </dl>
   </div>
   <div class="panel-media" data-reveal style="view-transition-name: vt-{slug}">{thumb(slug, eager=eager)}</div>
@@ -236,7 +234,6 @@ def build_home():
 <section id="cases" aria-labelledby="cases-titulo">
   <div class="sec-head">
     <h2 id="cases-titulo" class="display">Cases<sup>({n2(TOTAL)})</sup></h2>
-    <p>Primeiro os estudos completos, com processo e decisões. Depois, os resultados em resumo.</p>
   </div>
   {panels()}
 </section>"""

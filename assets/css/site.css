@@ -166,7 +166,9 @@ main { padding-top: 3.75rem; }
 .panel h3 { font-size: clamp(2rem, 1rem + 2.6vw, 3.6rem); }
 .panel h3 a { text-decoration: none; }
 .panel h3 a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
-.panel .tag { margin-top: .75rem; display: block; }
+.result { margin-top: 1rem; display: grid; gap: .4rem; max-width: 22rem; }
+.result strong { font: 800 clamp(1.5rem, 1.1rem + 1.1vw, 2.25rem)/1 var(--display); font-stretch: 112%; letter-spacing: -0.04em; color: var(--blue); white-space: nowrap; }
+.result span { font-size: .9375rem; line-height: 1.35; color: var(--ink); }
 .spec { display: grid; grid-template-columns: auto auto; gap: .15rem 1.25rem; align-content: start; white-space: nowrap; }
 .spec dt { color: var(--mute); }
 .panel-media { overflow: hidden; aspect-ratio: 1668 / 1120; background: #e7e7e2; }
