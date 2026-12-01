@@ -103,7 +103,7 @@ FOOTER = f"""<footer class="site-footer">
 
 
 def page(*, filename, title, description, current, body, og_image="assets/img/cases/tarefas-thumb-1400.webp",
-         with_contact=True):
+         with_contact=True, body_class=""):
     url = SITE + "/" + ("" if filename == "index.html" else filename)
     doc = f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -127,7 +127,7 @@ def page(*, filename, title, description, current, body, og_image="assets/img/ca
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/site.js" defer></script>
 </head>
-<body>
+<body{f' class="{body_class}"' if body_class else ""}>
 {header(current)}
 <main id="conteudo" tabindex="-1">
 {body}
@@ -145,8 +145,8 @@ def page(*, filename, title, description, current, body, og_image="assets/img/ca
 
 def case_row(slug, eager=False, heading="h3"):
     c = CASES[slug]
-    return f"""<li class="case-row">
-  <div class="case-media">{thumb(slug, eager=eager)}</div>
+    return f"""<li class="case-row" data-cursor>
+  <div class="case-media" style="view-transition-name: vt-{slug}">{thumb(slug, eager=eager)}</div>
   <div>
     <p class="case-meta"><span>{c["company"]}</span><span>{c["year"]}</span></p>
     <{heading} class="case-title"><a href="{slug}.html">{c["title"]}</a></{heading}>
@@ -169,13 +169,29 @@ def build_home():
     body = f"""<section class="hero" aria-labelledby="hero-titulo">
   <img class="hero-mark" src="assets/img/fox-lines.svg" alt="">
   <div class="wrap">
-    <p class="hero-role reveal">{ROLE_NOW}</p>
-    <h1 id="hero-titulo" class="reveal">Liderando o crescimento através da experiência.</h1>
-    <p class="hero-intro reveal">Olá, me chamo Rodolfo, pai da Luiza e designer de produto em São Paulo. Há mais de 10 anos transformo problemas complexos em produtos simples, com resultado medido em números.</p>
-    <div class="hero-actions reveal">
-      <a class="btn btn-primary" href="#cases">Ver cases</a>
-      <a class="btn btn-ghost" href="sobre.html">Como cheguei até aqui</a>
+    <h1 id="hero-titulo" class="hero-name reveal"><span>Rodolfo</span> <span>Santos</span></h1>
+    <div class="hero-grid">
+      <div class="reveal">
+        <p class="hero-role">{ROLE_NOW}</p>
+        <p class="hero-tagline">Liderando o crescimento através da experiência.</p>
+      </div>
+      <div class="reveal">
+        <p class="hero-intro">Olá, me chamo Rodolfo, pai da Luiza e designer de produto em São Paulo. Há mais de 10 anos transformo problemas complexos em produtos simples, com resultado medido em números.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#cases">Ver cases</a>
+          <a class="btn btn-outline-light" href="sobre.html">Como cheguei até aqui</a>
+        </div>
+      </div>
     </div>
+  </div>
+</section>
+
+<section class="clients" aria-labelledby="clientes-t">
+  <div class="wrap">
+    <h2 id="clientes-t">Produtos que já desenhei</h2>
+    <ul>
+      <li>Grupo SBF</li><li>Centauro</li><li>Stone</li><li>Pagar.me</li><li>Loggi</li><li>Darwin Seguros</li>
+    </ul>
   </div>
 </section>
 
@@ -183,6 +199,7 @@ def build_home():
   <div class="wrap">
     <div class="section-head">
       <h2 id="cases-titulo">Cases</h2>
+      <p>Primeiro os estudos completos, com processo e decisões. Depois, os resultados em resumo.</p>
     </div>
     <ul class="case-list">
 {rows}
@@ -191,7 +208,7 @@ def build_home():
 </section>"""
     page(filename="index.html", title="Rodolfo Santos · Senior Product Designer",
          description="Portfólio de Rodolfo Santos, Senior Product Designer. Cases da Stone, Loggi e Darwin Seguros com processo e resultados.",
-         current="home", body=body)
+         current="home", body=body, body_class="is-home")
 
 
 def build_cases():
@@ -247,10 +264,14 @@ def build_case(slug):
 
     metrics_html = ""
     if c.get("metrics"):
-        metrics_html = f"""<section aria-labelledby="metricas-t" style="padding: clamp(3rem, 2rem + 3vw, 4.5rem) 0">
-  <h2 id="metricas-t" class="visually-hidden">{c.get("metrics_title", "Métricas de sucesso")}</h2>
-  {metrics(c["metrics"], c.get("metrics_title", "Métricas de sucesso"))}
-</section>"""
+        metrics_html = f"""</div>
+<section class="metrics-band" aria-labelledby="metricas-t">
+  <div class="wrap">
+    <h2 id="metricas-t">{c.get("metrics_title", "Métricas de sucesso")}</h2>
+    {metrics(c["metrics"], c.get("metrics_title", "Métricas de sucesso"))}
+  </div>
+</section>
+<div class="wrap" style="padding-top: var(--section)">"""
 
     body = f"""<div class="wrap">
   <header class="page-head">
@@ -265,7 +286,7 @@ def build_case(slug):
       <div><dt>Ano</dt><dd>{c["year"]}</dd></div>
     </dl>
   </header>
-  <figure class="cover">
+  <figure class="cover" style="view-transition-name: vt-{slug}">
     {img(f"cases/{slug}-capa", [900, 1668], c["cover_alt"], "(max-width: 1272px) 100vw, 1216px", eager=True, ratio=1668/900)}
   </figure>
   {metrics_html}
@@ -275,7 +296,7 @@ def build_case(slug):
   <div class="wrap">
     <a href="{nxt}.html">
       <span><small>Próximo case</small><strong>{n["title"]}</strong></span>
-      {thumb(nxt, sizes="(max-width: 700px) 100vw, 352px")}
+      <span class="next-media" style="view-transition-name: vt-{nxt}">{thumb(nxt, sizes="(max-width: 700px) 100vw, 352px")}</span>
     </a>
   </div>
 </section>"""

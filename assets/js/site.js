@@ -35,3 +35,25 @@
     });
   }
 })();
+
+// pílula "Ver case" seguindo o mouse (só mouse/trackpad e sem redução de movimento)
+(function () {
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var targets = document.querySelectorAll("[data-cursor]");
+  if (!fine || calm || !targets.length) return;
+  document.documentElement.classList.add("has-cursor");
+  var pill = document.createElement("div");
+  pill.className = "cursor-pill";
+  pill.setAttribute("aria-hidden", "true");
+  pill.textContent = "Ver case";
+  document.body.appendChild(pill);
+  window.addEventListener("pointermove", function (e) {
+    pill.style.setProperty("--x", e.clientX + "px");
+    pill.style.setProperty("--y", e.clientY + "px");
+  }, { passive: true });
+  targets.forEach(function (t) {
+    t.addEventListener("pointerenter", function () { pill.classList.add("is-on"); });
+    t.addEventListener("pointerleave", function () { pill.classList.remove("is-on"); });
+  });
+})();
