@@ -70,7 +70,7 @@ def split(text):
     for word in text.split(" "):
         chars = "".join(f'<span class="char">{esc(ch)}</span>' for ch in word)
         lines.append(f'<span class="line" aria-hidden="true">{chars}</span>')
-    return "".join(lines)
+    return " ".join(lines)
 
 
 # ------------------------------------------------------------------ layout
