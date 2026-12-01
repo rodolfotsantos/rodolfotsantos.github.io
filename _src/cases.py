@@ -186,7 +186,7 @@ CASES = {
                  ("Proposta de solução", "Fluxos simples que unificam a experiência para todos os casos de uso, tornando a plataforma cada vez mais self-service."),
              ]) +
              "<h3>Amostra</h3><p>Analisamos 26 transportadoras que atuam dentro e fora do Brasil, como DHL, Correios e FedEx, e conversamos com 8 embarcadores:</p>"
-             + '<dl class="metrics" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1.5rem">'
+             + '<dl class="metrics three">'
                '<div><dt>26</dt><dd>players do mercado de entregas analisados</dd></div>'
                '<div><dt>4 pequenos</dt><dd>negócios que fazem até 10 envios por dia</dd></div>'
                '<div><dt>4 médios</dt><dd>negócios que fazem de 10 a 50 envios por dia</dd></div></dl>'
@@ -214,7 +214,7 @@ CASES = {
              '<div class="bar-track" role="img" aria-label="83% realizadas com sucesso, 15,7% canceladas pela Loggi, 1,3% canceladas pelo embarcador">'
              '<span class="c-ok" style="width:83%"></span><span class="c-loggi" style="width:15.7%"></span><span class="c-emb" style="width:1.3%"></span></div>'
              '<ul class="bar-legend"><li><i class="c-ok"></i>83% realizadas com sucesso</li><li><i class="c-loggi"></i>15,7% canceladas pela Loggi</li><li><i class="c-emb"></i>1,3% canceladas pelo embarcador</li></ul></figure>'
-             "<p style='margin-top:1.5rem'>São aproximadamente 2 milhões de pacotes coletados por semana pelo Loggi Envios, com SLA de entrega de 97,3%.</p>"
+             "<p>São aproximadamente 2 milhões de pacotes coletados por semana pelo Loggi Envios, com SLA de entrega de 97,3%.</p>"
              "<h3>66,3% de retenção após a ativação</h3><p>Consideramos a retenção baixa após 6 semanas de uso. Para entender os motivos, conversamos com embarcadores que deixaram de enviar ou reduziram o volume. As respostas apontaram principalmente para preço, atrasos e cancelamentos de coletas.</p>"),
             ("contribuicoes", "Minhas contribuições", points([
                 ("Criação de um envio", "Na segunda etapa do projeto, identifiquei melhorias na criação de envios e na manifestação dos pacotes, mapeei os casos de erro e as validações do fluxo de ponta a ponta."),
