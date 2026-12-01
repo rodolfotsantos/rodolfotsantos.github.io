@@ -35,3 +35,5 @@ pids
 # Temporary folders
 tmp/
 temp/
+# Python
+__pycache__/
