@@ -164,25 +164,8 @@ def metrics(items, label="Resultados"):
 
 # ------------------------------------------------------------------ páginas
 
-PROCESS = [
-    ("Descoberta orientada a oportunidades",
-     "Investigo mercado, dados e comportamentos para encontrar oportunidades que movem o negócio, alinhando as necessidades do usuário à estratégia da empresa."),
-    ("Definição estratégica do problema",
-     "Traduzo insights e objetivos em problemas claros e priorizados, para que o time trabalhe no que gera impacto mensurável."),
-    ("Ideação com foco em valor",
-     "Conduzo processos criativos que equilibram inovação, viabilidade e ROI, com soluções que fortalecem a marca e a experiência do cliente."),
-    ("Prototipagem e validação",
-     "Crio protótipos de alta fidelidade para testes rápidos, para que as decisões se apoiem em evidências e nos indicadores do negócio."),
-    ("Entrega e alinhamento",
-     "Coordeno a entrega com times multidisciplinares, mantendo a visão de produto do conceito ao lançamento sem perder eficiência nem qualidade."),
-    ("Mensuração e evolução",
-     "Acompanho métricas de negócio e de experiência para otimizar sempre, transformando resultados em novos ciclos de crescimento."),
-]
-
-
 def build_home():
     rows = "\n".join(case_row(s, eager=(i == 0)) for i, s in enumerate(HOME_FEATURED))
-    steps = "\n".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for t, d in PROCESS)
     body = f"""<section class="hero" aria-labelledby="hero-titulo">
   <img class="hero-mark" src="assets/img/fox-lines.svg" alt="">
   <div class="wrap">
@@ -199,24 +182,11 @@ def build_home():
 <section class="section" id="cases" aria-labelledby="cases-titulo">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="cases-titulo">Cases recentes</h2>
-      <a class="text-link" href="cases.html">Ver todos os {len(ORDER)} cases</a>
+      <h2 id="cases-titulo">Cases</h2>
     </div>
     <ul class="case-list">
 {rows}
     </ul>
-  </div>
-</section>
-
-<section class="section section-alt" aria-labelledby="processo-titulo">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="processo-titulo">Meu processo</h2>
-      <p>Da descoberta à evolução do produto, cada etapa termina em uma decisão que dá pra medir.</p>
-    </div>
-    <ol class="process">
-{steps}
-    </ol>
   </div>
 </section>"""
     page(filename="index.html", title="Rodolfo Santos · Senior Product Designer",

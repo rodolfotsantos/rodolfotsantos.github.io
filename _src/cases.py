@@ -1,8 +1,8 @@
 """Conteúdo dos cases. Edite aqui e rode `python3 _src/build.py`."""
 
-# Ordem na página Cases (mais recente primeiro) e destaques da home
-ORDER = ["bussola", "tarefas", "bobinas", "envios", "darwin", "enderecos"]
-HOME_FEATURED = ["bussola", "tarefas", "bobinas", "envios"]
+# Ordem dos cases: primeiro os que têm estudo completo, depois os resumidos
+ORDER = ["tarefas", "envios", "bussola", "bobinas", "darwin", "enderecos"]
+HOME_FEATURED = ORDER
 
 
 def fig(base, alt, caption=None, ratio=2880 / 1092):
