@@ -222,9 +222,8 @@ def build_home():
 <section aria-labelledby="empresas-t">
   <h2 id="empresas-t" class="visually-hidden">Empresas</h2>
   <ul class="companies">
-    <li><span class="label">Atual</span><b>Grupo SBF</b></li>
-    <li><span class="label">Atual</span><b>Centauro</b></li>
-    <li><span class="label">2022</span><b>Stone</b></li>
+    <li><span class="tag-now">Atual</span><b>Grupo SBF<small>Nike / Centauro</small></b></li>
+    <li><span class="label">2023 – 2025</span><b>Stone</b></li>
     <li><span class="label">2022 – 2023</span><b>Pagar.me</b></li>
     <li><span class="label">2022</span><b>Darwin</b></li>
     <li><span class="label">2015 – 2022</span><b>Loggi</b></li>
@@ -371,9 +370,9 @@ def build_sobre():
   <div class="prose" style="max-width:none">
     <h2 id="experiencia">Experiência</h2>
     <ol class="ledger">
-      <li><span class="label">Atual</span><h3>Grupo SBF</h3><span class="role">Senior Product Designer · Centauro</span></li>
+      <li><span><span class="tag-now">Atual</span></span><h3>Grupo SBF</h3><span class="role">Senior Product Designer · Nike / Centauro</span></li>
       <li>
-        <span class="label">2022</span><h3>Stone</h3><span class="role">Product Designer · Marcopolo</span>
+        <span class="label">2023 – 2025</span><h3>Stone</h3><span class="role">Product Designer · Marcopolo</span>
         <details>
           <summary>Ver detalhes</summary>
           <div class="desc">
